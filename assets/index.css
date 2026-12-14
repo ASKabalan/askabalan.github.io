@@ -27,6 +27,14 @@
   .quarto-about-trestles .about-contents hr {
     margin-left: calc(-42cqw - 1px - 1.5em);
   }
+
+  /* Each selected paper: its plot fills the left column under the separator (the left
+     column minus its 1em right padding), its citation lines up with the text column */
+  .quarto-about-trestles .selected-publication {
+    margin-left: calc(-42cqw - 1px - 1.5em);
+    grid-template-columns: calc(42cqw - 1em) 1fr;
+    column-gap: calc(1em + 1px + 1.5em);
+  }
 }
 
 
