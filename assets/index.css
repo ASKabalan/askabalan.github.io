@@ -35,6 +35,12 @@
     grid-template-columns: calc(42cqw - 1em) 1fr;
     column-gap: calc(1em + 1px + 1.5em);
   }
+
+  /* The plot takes a quarter of the left column's width, centred like the picture above it */
+  .quarto-about-trestles .selected-publication img {
+    width: 25%;
+    justify-self: center;
+  }
 }
 
 
