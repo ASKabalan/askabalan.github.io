@@ -30,9 +30,9 @@ format:
     css: assets/index.css
 ---
 
-:::: {.column-page}
+::::: {.column-screen-inset}
 
-::: {#about-block}
+:::: {#about-block}
 
 ## Bio
 
@@ -54,8 +54,6 @@ As a member of the **Simons Observatory**, I also worked on **CMB component sepa
 
 Before starting the PhD I spent five years in industry. I was a **Software Infrastructure Engineer** at **Dassault Systèmes**, where I worked inside the multi-million-line **CATIA** C++/Linux codebase, and earlier a **Data Acquisition Engineer** at **Renault**. Those years shaped how I write research code today.
 
-:::
-
 ---
 
 ## Selected publications
@@ -64,3 +62,5 @@ Before starting the PhD I spent five years in industry. I was a **Software Infra
 :::
 
 ::::
+
+:::::
