@@ -1,0 +1,51 @@
+# Hand-written part of the publication list. scripts/fetch_publications_from_ads.py
+# merges it with the NASA ADS search and writes papers/publications.yml.
+# Author names are written as ADS writes them: "Last, First".
+
+# Bibcodes returned by the ADS search for "Kabalan, W" that are not mine.
+exclude: []
+
+# Papers that ADS does not have. A paper without a year is listed under "In preparation".
+papers:
+  - title: "Pair matching parallel spherical harmonic transforms: differentiable multi-GPU transforms on ragged samplings of the sphere"
+    authors:
+      - Kabalan, Wassim
+      - McEwen, Jason
+      - Graham, Matt
+      - Mulder, Kevin
+      - Scroggs, Matthew W.
+    venue: In preparation for JCP
+    code: https://github.com/astro-informatics/s2fft
+    selected: true
+    image: assets/papers/s2fft_samplings.png
+
+# Fields set over the ADS record of a paper, keyed by its arXiv id or its DOI.
+# `status` replaces the venue only while ADS lists the paper as an arXiv e-print.
+overrides:
+  "2612.00177":
+    status: Submitted to JCAP
+    code: https://github.com/DifferentiableUniverseInitiative/jax-fli
+    selected: true
+    image: assets/papers/fli_pipeline.png
+  "2604.08463":
+    title: "A GPU-Accelerated JAX Framework for Robust Parametric Component Separation and Clustering Optimization for CMB Polarization Satellites"
+    authors:
+      - Kabalan, Wassim
+      - Rizzieri, Arianna
+      - Sohn, Wuhyun
+      - Basyrov, Artem
+      - Boucaud, Alexandre
+      - Beringue, Benjamin
+      - Chanial, Pierre
+      - Tsang King Sang, Ema
+      - Errard, Josquin
+    status: Submitted to RASTI
+    code: https://github.com/CMBSciPol/furax-cs
+    selected: true
+    image: assets/papers/furax_cs_r_likelihood.png
+  "10.21105/joss.08852":
+    code: https://github.com/DifferentiableUniverseInitiative/jaxDecomp
+    selected: true
+    image: assets/papers/jaxdecomp_fft.svg
+  "10.5194/egusphere-2024-101":
+    code: https://github.com/ASKabalan/infrared-cloud-detection

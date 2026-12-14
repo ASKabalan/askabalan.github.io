@@ -127,19 +127,15 @@ I am a Research Associate at The Alan Turing Institute, where I work on AI for p
 
 - **Kabalan, W.**, Lanusse, F., Boucaud, A., and Aubourg, E. 2026. [jaxDecomp: JAX Library for 3D Domain Decomposition and Parallel FFTs](https://joss.theoj.org/papers/10.21105/joss.08852). Journal of Open Source Software, 11(121), 8852. https://doi.org/10.21105/joss.08852.
 
-- Spagnoletti, A., Boucaud, A., Huertas-Company, M., **Kabalan, W.**, and Biswas, B. 2024. [Bayesian Deconvolution of Astronomical Images with Diffusion Models: Quantifying Prior-Driven Features in Reconstructions](https://arxiv.org/abs/2411.19158). arXiv:2411.19158 [astro-ph.IM].
-  *Contribution:* **JAX**-based deconvolution code, multi-node simulations on Jean Zay HPC.
-
-- Sommer, K., **Kabalan, W.**, and Brunet, R. 2024. [Infrared Radiometric Image Classification and Segmentation of Cloud Structure Using Deep-learning Framework for Ground-based Infrared Thermal Camera Observations](https://egusphere.copernicus.org/preprints/2024/egusphere-2024-101/). EGUsphere Preprint 2024-101.
-  *Contribution:* **JAX**-based U-Net implementation and training on Jean Zay HPC. Code: [github.com/ASKabalan/infrared-cloud-detection](https://github.com/ASKabalan/infrared-cloud-detection)
-
 **Preprints**
 
-- **Kabalan, W.**, Rizzieri, A., Sohn, W., Basyrov, A., Boucaud, A., Beringue, B., Chanial, P., Tsang King Sang, E., and Errard, J. 2026. [A GPU-Accelerated JAX Framework for Robust Parametric Component Separation and Clustering Optimization for CMB Polarization Satellites](https://arxiv.org/abs/2604.08463). arXiv:2604.08463 [astro-ph.CO].
+- **Kabalan, W.**, Lanusse, F., Boucaud, A., and Porqueres, N. 2026. [Differentiable Forward Modelling for Field-Level Inference in Stage IV Weak Lensing Surveys](https://arxiv.org/abs/2612.00177). arXiv:2612.00177 [astro-ph.CO]. Submitted to JCAP.
+
+- **Kabalan, W.**, Rizzieri, A., Sohn, W., Basyrov, A., Boucaud, A., Beringue, B., Chanial, P., Tsang King Sang, E., and Errard, J. 2026. [A GPU-Accelerated JAX Framework for Robust Parametric Component Separation and Clustering Optimization for CMB Polarization Satellites](https://arxiv.org/abs/2604.08463). arXiv:2604.08463 [astro-ph.CO]. Submitted to RASTI.
 
 **In Preparation**
 
-- **Kabalan, W.**, Lanusse, F., Boucaud, A., and Aubourg, E. 2026. Differentiable Forward Modelling for Field-Level Inference in Stage IV Weak Lensing Surveys.
+- **Kabalan, W.**, McEwen, J., Graham, M., Mulder, K., and Scroggs, M. W. 2026. Pair matching parallel spherical harmonic transforms: differentiable multi-GPU transforms on ragged samplings of the sphere. In preparation for JCP.
 
 ---
 

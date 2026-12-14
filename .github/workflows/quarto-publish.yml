@@ -23,6 +23,13 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Fetch publications from NASA ADS
+        run: |
+          pip install requests pyyaml
+          python scripts/fetch_publications_from_ads.py
+        env:
+          ADS_API_KEY: ${{ secrets.ADS_API_KEY }}
+
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2
         with:

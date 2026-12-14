@@ -6,6 +6,7 @@ project:
     - assets/avatar.jpg
     - assets/BACKGROUND.png
     - assets/cv/Wassim_Kabalan_CV.pdf
+    - assets/papers/*
 
 website:
   title: "Wassim Kabalan"

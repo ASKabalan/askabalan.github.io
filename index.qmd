@@ -17,6 +17,13 @@ about:
       icon: arxiv
       url: "https://arxiv.org/search/?query=wassim+kabalan&searchtype=all&source=header"
 comments: false
+listing:
+  id: selected-publications
+  contents: papers/publications.yml
+  include:
+    selected: true
+  sort: false
+  template: papers/selected.ejs.md
 format:
   html:
     css: assets/index.css
@@ -43,5 +50,10 @@ As a member of the **Simons Observatory**, I also worked on **CMB component sepa
 ## Prior to academia
 
 Before starting the PhD I spent five years in industry. I was a **Software Infrastructure Engineer** at **Dassault Systèmes**, where I worked inside the multi-million-line **CATIA** C++/Linux codebase, and earlier a **Data Acquisition Engineer** at **Renault**. Those years shaped how I write research code today.
+
+## Selected publications
+
+::: {#selected-publications}
+:::
 
 :::
