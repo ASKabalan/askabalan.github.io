@@ -36,10 +36,28 @@
     column-gap: calc(1em + 1px + 1.5em);
   }
 
-  /* The plot takes a quarter of the left column's width, centred like the picture above it */
+  /* The plot takes a quarter of the left column's width, on its right side next to the citation */
   .quarto-about-trestles .selected-publication img {
+    grid-row: 1;
+    grid-column: 1;
     width: 25%;
-    justify-self: center;
+    justify-self: end;
+  }
+
+  .quarto-about-trestles .selected-publication .publication {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  /* Line across the left column only, halfway in the 2rem gap between two plots */
+  .quarto-about-trestles .selected-publication + .selected-publication::before {
+    content: "";
+    grid-row: 1;
+    grid-column: 1;
+    align-self: start;
+    margin-top: -1rem;
+    border-top: 1px solid;
+    opacity: 0.25;
   }
 }
 
