@@ -16,10 +16,17 @@
   align-items: flex-start; /* picture and text both start at the top */
 }
 
-/* The --- above Selected publications is its separator, so its heading has no underline */
-#selected-publications h2,
-h2#selected-publications {
-  border-bottom: none;
+/* When the picture and the text sit side by side, the --- line above Selected publications
+   also runs under the left column (42% wide, then the 1px border and 1.5em padding),
+   so both columns are cut at the same height */
+@media (min-width: 992px) {
+  .quarto-about-trestles {
+    container-type: inline-size;
+  }
+
+  .quarto-about-trestles .about-contents hr {
+    margin-left: calc(-42cqw - 1px - 1.5em);
+  }
 }
 
 
