@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-listing/list.min.js"></script>
+<script src="../site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -46,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-54e336701007797405051929a858b720.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-44f7b187718e43abfea0560aa82c1a71.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -74,7 +76,59 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-publications .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-authors','listing-venue','listing-code','listing-selected','listing-image','listing-group','listing-year','listing-pubdate','listing-abstract','listing-arxiv','listing-ads','listing-doi',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-title","listing-authors","listing-venue","listing-code","listing-selected","listing-image","listing-group","listing-year","listing-pubdate","listing-abstract","listing-arxiv","listing-ads","listing-doi"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-publications'] = new List('listing-publications', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../assets/styles.css">
 <meta property="og:title" content="Publications – Wassim Kabalan">
@@ -149,23 +203,205 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="section" class="level1">
-<h1>2026</h1>
-<ul>
-<li><p><strong>Kabalan, W.</strong>, Lanusse, F., Boucaud, A., and Aubourg, E. 2026. <a href="https://joss.theoj.org/papers/10.21105/joss.08852">jaxDecomp: JAX Library for 3D Domain Decomposition and Parallel FFTs</a>. Journal of Open Source Software, 11(121), 8852. https://doi.org/10.21105/joss.08852.</p></li>
-<li><p><strong>Kabalan, W.</strong>, Lanusse, F., Boucaud, A., and Aubourg, E. 2026. Differentiable Forward Modelling for Field-Level Inference in Stage IV Weak Lensing Surveys. In preparation.</p></li>
-<li><p><strong>Kabalan, W.</strong>, Rizzieri, A., Sohn, W., Beringue, B., Basyrov, A., Chanial, P., Boucaud, A., and Errard, J. 2026. <a href="https://arxiv.org/abs/2604.08463">A novel approach to optimize clustering for parametric map-based component separation for upcoming CMB polarization satellites</a>. arXiv:2604.08463 [astro-ph.CO].</p></li>
-</ul>
-</section>
-<section id="section-1" class="level1">
-<h1>2024</h1>
-<ul>
-<li><p>Spagnoletti, A., Boucaud, A., Huertas-Company, M., <strong>Kabalan, W.</strong>, and Biswas, B. 2024. <a href="https://arxiv.org/abs/2411.19158">Bayesian Deconvolution of Astronomical Images with Diffusion Models: Quantifying Prior-Driven Features in Reconstructions</a>. arXiv:2411.19158 [astro-ph.IM].</p></li>
-<li><p>Sommer, K., <strong>Kabalan, W.</strong>, and Brunet, R. 2024. <a href="https://egusphere.copernicus.org/preprints/2024/egusphere-2024-101/">Infrared Radiometric Image Classification and Segmentation of Cloud Structure Using Deep-learning Framework for Ground-based Infrared Thermal Camera Observations</a>. EGUsphere Preprint 2024-101. https://doi.org/10.5194/egusphere-2024-101.</p></li>
-</ul>
+<div id="listing-publications" class="quarto-listing quarto-listing-container-custom">
+<div class="publications">
+
+<h2 class="publication-group anchored">In preparation</h2>
+
+<div class="publication">
+  <div class="publication-title">Pair matching parallel spherical harmonic transforms: differentiable multi-GPU transforms on ragged samplings of the sphere</div>
+  <div class="publication-authors"><strong>Kabalan, W.</strong>, McEwen, J., Graham, M., Mulder, K., and Scroggs, M. W.</div>
+  <div class="publication-venue">In preparation for JCP</div>
+  <div class="publication-links">
+    
+    
+    
+    
+    <a class="btn btn-outline-primary btn-sm" href="https://github.com/astro-informatics/s2fft">Code</a>
+  </div>
+  
+</div>
+
+<h2 class="publication-group anchored">2026</h2>
+
+<div class="publication">
+  <div class="publication-title">Differentiable forward modelling for field-level inference in Stage IV weak lensing surveys</div>
+  <div class="publication-authors"><strong>Kabalan, W.</strong>, Lanusse, F., Boucaud, A., and Porqueres, N.</div>
+  <div class="publication-venue">Submitted to JCAP, 2026</div>
+  <div class="publication-links">
+    <a class="btn btn-outline-primary btn-sm" href="https://arxiv.org/abs/2612.00177">arXiv</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026arXiv261200177K">ADS</a>
+    
+    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#abstract-1">Abs</button>
+    <a class="btn btn-outline-primary btn-sm" href="https://github.com/DifferentiableUniverseInitiative/jax-fli">Code</a>
+  </div>
+  <div class="collapse publication-abstract" id="abstract-1">Field-level inference extracts the full information content of the cosmological fields, including the non-Gaussian features that the two-point function cannot capture. To fully exploit the non-Gaussian information in cosmic shear analysis, we need a forward model that resolves non-linear scales over a full survey volume. Such differentiable forward models exist, but they simulate only small volumes and produce flat-sky projections. In this work, we present a differentiable hierarchical forward model for Stage IV cosmic shear, built on JaxPM and jaxDecomp, which we extend to a distributed gravity solver with a spherical lightcone and a lensing model through jax-healpy. A full lightcone simulation on a $4096^3$ mesh runs in under 80 s on 512 GPUs. We compare our forward model against the CosmoGridV1 simulations used in the DES Y3 simulation-based analysis. Our forward model reproduces the convergence power spectra of the second and third DES Y3 source bins within 8% up to $\ell \approx 225$ and 300. We also demonstrate this forward model on the reconstruction of initial conditions over a $1200^3$ initial density mesh, with DES Y3-like convergence maps as the observable. Through this work, we provide a forward model that can be used for inference from real Stage IV survey data, with the performance and scalability that these surveys require. The model is differentiable end-to-end and compatible with gradient-based samplers such as NUTS and MCLMC. The code is publicly available at https://github.com/DifferentiableUniverseInitiative/jax-fli.</div>
+</div>
+
+<div class="publication">
+  <div class="publication-title">Furax: JAX framework for CMB inverse-problem analysis</div>
+  <div class="publication-authors">Chanial, P., Biquard, S., <strong>Kabalan, W.</strong>, Sohn, W., Basyrov, A., Beringue, B., Boucaud, A., Landais, A., Morshed, M., Stompor, R., Tsang King Sang, E., Villarrubia-Aguilar, A., and Errard, J.</div>
+  <div class="publication-venue">Astrophysics Source Code Library, 2026</div>
+  <div class="publication-links">
+    
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026ascl.soft08002C">ADS</a>
+    
+    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#abstract-2">Abs</button>
+    
+  </div>
+  <div class="collapse publication-abstract" id="abstract-2">Furax (Framework for Unified and Robust data Analysis with JAX) formulates astrophysical and cosmological inverse problems as composable JAX-based linear operators, with an emphasis on cosmic microwave background (CMB) analysis. It combines operators algebraically and provides data structures for CMB polarization, including Stokes parameters and sky landscapes. The code supports component separation, mapmaking, and likelihood analyses, and integrates with HEALPix (ascl:1107.018), AstroPy (ascl:1304.002), and the scientific Python ecosystem. Furax uses just-in-time compilation and GPU acceleration through JAX (ascl:2111.002).</div>
+</div>
+
+<div class="publication">
+  <div class="publication-title">Half-wave-plate nonidealities propagated to component-separated CMB <inline-formula><mml:math><mml:mrow><mml:mi>B</mml:mi></mml:mrow></mml:math></inline-formula> modes</div>
+  <div class="publication-authors">Tsang King Sang, E., Errard, J., Biquard, S., Chanial, P., <strong>Kabalan, W.</strong>, Sohn, W., and Stompor, R.</div>
+  <div class="publication-venue">Physical Review D, 2026</div>
+  <div class="publication-links">
+    <a class="btn btn-outline-primary btn-sm" href="https://arxiv.org/abs/2603.19154">arXiv</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026PhRvD.114b3543T">ADS</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://doi.org/10.1103/zdcy-8zyd">DOI</a>
+    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#abstract-3">Abs</button>
+    
+  </div>
+  <div class="collapse publication-abstract" id="abstract-3">We assess the impact of nonideal, continuously rotating half-wave plates (HWPs) on cosmic microwave background (CMB) polarization measurements targeting large angular scale signal. Such hardware solutions are used in or planned for multiple modern CMB efforts, both ground-based, for instance, small aperture telescopes of Simons Observatory or satellite borne, such as LiteBIRD. Using a frequency-dependent parametric model based on the Mueller matrix formalism, we characterize the induced mixing of Stokes parameters. Through end-to-end simulations, we propagate these effects from time-ordered data to cosmology via map-making and component-separation stages, quantifying their impact on the <inline-formula><mml:math><mml:mi>B</mml:mi></mml:math></inline-formula>-mode power spectrum and the tensor-to-scalar ratio, <inline-formula><mml:math><mml:mi>r</mml:mi></mml:math></inline-formula>. Our analysis shows that neglecting the frequency dependence of a three-layer HWP gives rise to significant polarization leakage, biases foreground spectral parameters, and thus leads to residual contamination in the recovered CMB maps. To mitigate these effects, we investigate multiple analysis strategies progressively incorporating a more complete description of the instrumental response. At the map-making level, this requires generalizing the standard pointing matrix, to account not only for the scanning strategy but also for the full time- and frequency-dependent instrumental response. We find that two standard HWP models, referred to as effective and stack HWP models, reduce the biases only down to <inline-formula><mml:math><mml:mi>r</mml:mi><mml:mo>∼</mml:mo><mml:msup><mml:mn>10</mml:mn><mml:mrow><mml:mo>-</mml:mo><mml:mn>2</mml:mn></mml:mrow></mml:msup></mml:math></inline-formula>; however, a more advanced approach based on a generalization of both map-making and component-separation procedures, implemented using JAX, can suppress it down to <inline-formula><mml:math><mml:mi>r</mml:mi><mml:mo>∼</mml:mo><mml:mn>7</mml:mn><mml:mo>×</mml:mo><mml:msup><mml:mn>10</mml:mn><mml:mrow><mml:mo>-</mml:mo><mml:mn>4</mml:mn></mml:mrow></mml:msup></mml:math></inline-formula>. Finally, we extend this approach to a time-domain component-separation framework, enabling a statistically consistent treatment of instrumental response in the presence of time-domain features such correlated noise. We demonstrate its feasibility and validate it by performing a full end-to-end analysis, recovering results in good agreement with the map-based ones. This sets the stage for the full exploitation of this approach's capability in the future.</div>
+</div>
+
+<div class="publication">
+  <div class="publication-title">JaxPM: JAX-powered cosmological particle-mesh N-body solver</div>
+  <div class="publication-authors">Lanusse, F., Lanzieri, D., <strong>Kabalan, W.</strong>, Simon-Onfroy, H., and Boucaud, A.</div>
+  <div class="publication-venue">Astrophysics Source Code Library, 2026</div>
+  <div class="publication-links">
+    
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026ascl.soft07025L">ADS</a>
+    
+    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#abstract-4">Abs</button>
+    
+  </div>
+  <div class="collapse publication-abstract" id="abstract-4">JaxPM performs cosmological particle-mesh N-body simulations using JAX (ascl:2111.002) for differentiable, GPU-accelerated workflows. It implements a simple, NumPy-style API that supports automatic differentiation to arbitrary order, automated batching via vectorization, and compatibility with external optimizers such as those built on JAX. The software runs on single and distributed GPU or multi-node systems, leveraging a decomposition layer for scalable model distribution while remaining installable as a standard Python package.</div>
+</div>
+
+<div class="publication">
+  <div class="publication-title">jaxDecomp: JAX Library for 3D Domain Decomposition and Parallel FFTs</div>
+  <div class="publication-authors"><strong>Kabalan, W.</strong>, Lanusse, F., Boucaud, A., and Aubourg, E.</div>
+  <div class="publication-venue">The Journal of Open Source Software, 2026</div>
+  <div class="publication-links">
+    
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026JOSS...11.8852K">ADS</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://doi.org/10.21105/joss.08852">DOI</a>
+    
+    <a class="btn btn-outline-primary btn-sm" href="https://github.com/DifferentiableUniverseInitiative/jaxDecomp">Code</a>
+  </div>
+  
+</div>
+
+<div class="publication">
+  <div class="publication-title">The Simons Observatory: forecasted constraints on primordial gravitational waves with the expanded array of Small Aperture Telescopes</div>
+  <div class="publication-authors">Abril-Cabezas, I., Adachi, S., Ade, P., Adler, A. E., Agrawal, P., Aguirre, J., Aiola, S., Alford, T., Ali, A., Alonso, D., Alvarez, M. A., An, R., Aravena, M., Arnold, K., Ashton, P., Astori, F., Atkins, Z., Austermann, J., Azzoni, S., Baccigalupi, C., Baker, D., Balafendiev, R., Baleato Lizancos, A., Barron, D., Barry, P., Bartlett, J., Basyrov, A., Battaglia, N., Battistelli, E. S., Battye, R., Bayer, A., Bazarko, A., Beall, J. A., Bean, R., Beck, D., Beckman, S., Begin, J., Beheshti, A., Beringue, B., Bhandarkar, T., Bhimani, S., Bianchini, F., Biermann, E., Billi, M., Biquard, S., Bixler, B., Bizzarri, L., Boada, S., Boettger, D., Bolliet, B., Bond, J. R., Borrill, J., Borrow, J., Braithwaite, C., Brien, T. L. R., Brown, M. L., Bruno, S. M., Bryan, S., Bustos, R., Cai, H., Calabrese, E., Calafut, V., Carl, F. M., Carones, A., Carron, J., Challinor, A., Chamberlain, E., Chanial, P., Chen, N., Cheung, K., Chiang, B., Chinone, Y., Chluba, J., Cho, H. S., Choi, S. K., Chu, M., Clancy, J., Clark, S. E., Clarke, P., Cleary, J., Clements, D. L., Connors, J., Contaldi, C., Coppi, G., Corbett, L., Cothard, N. F., Coulton, W., Crichton, D., Crowley, K. D., Crowley, K. T., Cukierman, A., D'Ewart, J. M., Dachlythra, N., Darwish, O., Datta, R., Day-Weiss, S., de Haan, T., Desai, S., Devlin, M., Di Mascolo, L., Dicker, S., Ding, K., Doux, C., Dow, P., Doyle, S., Duell, C. J., Duff, S. M., Duivenvoorden, A. J., Dunkley, J., Duparc, M., Dutcher, D., Dünner, R., Edenton, M., El Bouhargani, H., Embil Villagra, C., Errard, J., Fabbian, G., Fanfani, V., Farhadi Khouzani, F., Farren, G. S., Fergusson, J., Ferraro, S., Flauger, R., Forconi, M., Foster, A., Freese, K., Frisch, J. C., Frolov, A., Fuller, G., Galitzki, N., Gallardo, P. A., Galloni, G., Galvez Ghersi, J. T., Ganga, K., Garrido, X., Gawiser, E., Gerbino, M., Gerras, R., Giardiello, S., Gill, A., Gilles, V., Giri, U., Gleave, E., Gluscevic, V., Goeckner-Wald, N., Goldstein, S., Golec, J. E., Gordon, S., Gralla, M., Gratton, S., Green, D., Groh, J. C., Groppi, C., Grubb, S., Guan, Y., Gupta, N., Gudmundsson, J. E., Hadzhiyska, B., Hagstotz, S., Hargrave, P., Haridas, S., Harrington, K., Harrison, I., Hasegawa, M., Hasselfield, M., Haynes, V., Hazumi, M., He, A., Healy, E., Henderson, S. W., Hensley, B. S., Hertig, E., Hervías-Caimapo, C., Higuchi, M., Hill, C. A., Hill, J. C., Hilton, M., Hincks, A. D., Hinshaw, G., Hložek, R., Ho, A. Y. Q., Ho, S., Ho, S. P., Hoang, T. D., Hoh, J., Holder, J., Hood, J., Hornecker, E., Hornsby, A. L., Hotinli, S. C., Huang, Z., Huber, Z. B., Hubmayr, J., Huffenberger, K., Hughes, A., Hughes, J. P., Idicherian Lonappan, A., Ikape, M., Inaba, K., Irwin, K., Iuliano, J., Jaffe, A. H., Jain, B., Jain, D., Jense, H. T., Jeong, O., Johnson, A., Johnson, B. R., Johnson, M., Jones, M. E., Joshi, N., Jost, B., <strong>Kabalan, W.</strong>, Kabra, V., Kaneko, D., Kania, J., Karpel, E. D., Kasai, Y., Katayama, N., Keating, B., Keller, B., Keskitalo, R., Khatua, A. A., Kim, J., Kisner, T., Kiuchi, K., Knowles, K., Kofman, A. M., Koizumi, Y., Koopman, B. J., Kosowsky, A., Kou, R., Krachmalnicoff, N., Kramer, D., Krishak, A., Krolewski, A., Kusaka, A., Kusiak, A., Kvasiuk, Y., La Plante, P., La Posta, A., Laguë, A., Lai, A., Lashner, J., Lattanzi, M., Lee, A., Lee, E., Leech, J., Legrand, L., Lessler, C., Leung, J. S., Lewis, A., Li, Y., Li, Z., Limon, M., Lin, L., Linder, E., Link, M., Liu, J., Liu, Y., Lloyd, J., Lonergan, J., Louis, T., Lucas, T., Ludlam, M., Lungu, M., Lyons, M., MacCrann, N., MacInnis, A., Madhavacheril, M., Mak, D., Maldonado, F., Mallaby-Kay, M., Manduca, A., Mangu, A., Mani, H., Maniyar, A. S., Marques, G. A., Masson, P., Mates, J., Mathewson, J., Matsumura, T., Mauskopf, P., May, A., McCallum, N., McCarrick, H., McCarthy, F., McCrackan, M., McCulloch, M., McMahon, J., Meerburg, P. D., Mehta, Y., Melin, J., Meulbroek, E., Meyers, J., Middleton, A., Miki, Y., Miller, A., Mirmelstein, M., Mizozoe, Y., Mohammadian, B., Montefalcone, G., Moodley, K., Moore, J., Morris, T., Morshed, M., Morton, T., Moser, E., Mroczkowski, T., Murata, M., Myers, J., Münchmeyer, M., Naess, S., Nakata, H., Namikawa, T., Nashimoto, M., Nati, F., Natoli, P., Negrello, M., Nerval, S. K., Newburgh, L., Nguyen, D. V., Nicola, A., Niemack, M. D., Nishino, H., Nishinomiya, Y., Novelli, A., O'Neill, S., Okumoto, N., Orlando, A., Orlowski-Scherer, J., Pagano, L., Page, L. A., Pandey, S., Papageorgiou, A., Paraskevakos, I., Partridge, B., Patel, D., Patki, R., Paulino Korte, S., Peel, M., Perez Sarmiento, K., Perrotta, F., Phakathi, P., Piccirillo, L., Pierpaoli, E., Pinsonneault-Marotte, T., Pisano, G., Pitocco, J., Poletti, D., Popik, C., Prasad, B., Puddu, R., Puglisi, G., Qu, F. J., Rahman, F., Randall, M. J., Ranucci, C., Raum, C., Reeves, R., Reichardt, C. L., Remazeilles, M., Ren, X., Rephaeli, Y., Riechers, D., Ried Guachalla, B., Rizzieri, A., Robe, J., Robertson, M. F., Robertson, N., Rogers, K., Rojas, F., Romero, A., Rosenberg, E., Rotti, A., Rowe, S., Roy, A., Sadeh, S., Sailer, N., Sakaguri, K., Sakuma, T., Sakurai, Y., Salatino, M., Sanders, G. H., Sasaki, D., Sathyanarayana Rao, M., Satterthwaite, T. P., Saunders, L. J., Scalcinati, L., Schaan, E., Schmitt, B., Schmittfull, M., Sehgal, N., Seibert, J., Seino, Y., Seljak, U., Shaikh, S., Shaw, E., Shellard, P., Sherwin, B., Shimon, M., Shroyer, J. E., Sierra, C., Sievers, J., Sifón, C., Sikhosana, P., Silva-Feaver, M., Simon, S. M., Sinclair, A., Smith, K., Sohn, W., Song, X., Sonka, R. F., Souverin, T., Spisak, J., Staggs, S. T., Stein, G., Stevens, J. R., Stompor, R., Storer, E., Sudiwala, R., Sueno, Y., Sugiyama, J., Suman, P., Surrao, K. M., Sutariya, S., Suzuki, A., Suzuki, J., Tajima, O., Takaku, R., Takakura, S., Takeuchi, A., Tansieri, I., Taylor, A. C., Teply, G., Terasaki, T., Thomas, A., Thomas, D. B., Thornton, R., Timbie, P., Trac, H., Tsan, T., Tsang King Sang, E., Tucker, C., Ullom, J., Vacher, L., Vale, L., van Engelen, A., Van Lanen, J., van Marrewijk, J., Van Winkle, D. D., Vargas, C., Vavagiakis, E. M., Veenendaal, I., Vergès, C., Villarrubia Aguilar, A., Vissers, M., Viña, M., Wagoner, K., Walker, S., Walters, L., Wang, Y., Westbrook, B., Williams, J., Williams, P., Wilson, J., Winch, H., Wollack, E. J., Wolz, K., Wong, J., Xu, Z., Yamada, K., Young, E., Yu, B., Yu, C., Zagatti, G., Zannoni, M., Zhang, W., Zheng, K., Zhu, N., Zonca, A., Zubeldia, I., and Simons Observatory Collaboration</div>
+  <div class="publication-venue">Journal of Cosmology and Astroparticle Physics, 2026</div>
+  <div class="publication-links">
+    <a class="btn btn-outline-primary btn-sm" href="https://arxiv.org/abs/2512.15833">arXiv</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026JCAP...04..051A">ADS</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://doi.org/10.1088/1475-7516/2026/04/051">DOI</a>
+    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#abstract-6">Abs</button>
+    
+  </div>
+  <div class="collapse publication-abstract" id="abstract-6">We present updated forecasts for the scientific performance of the degree-scale (0.5 deg FWHM at 93 GHz), deep-field survey to be conducted by the Simons Observatory (SO). By 2027, the SO Small Aperture Telescope (SAT) complement will be doubled from three to six telescopes, including a doubling of the detector count in the 93 GHz and 145 GHz channels to 48,160 detectors. Combined with a planned extension of the survey duration to 2035, this expansion will significantly enhance SO's search for a B-mode signal in the polarisation of the cosmic microwave background, a potential signature of gravitational waves produced in the very early Universe. Assuming a 1/f noise model with knee multipole ℓ<sub>knee</sub> = 50 and a moderately complex model for Galactic foregrounds, we forecast a 1σ (or 68% confidence level) constraint on the tensor-to-scalar ratio r of σ<sub>r</sub> = 1.2 × 10<sup>-3</sup>, assuming no primordial B-modes are present. This forecast assumes that 70% of the B-mode lensing signal can ultimately be removed using high resolution observations from the SO Large Aperture Telescope (LAT) and overlapping large-scale structure surveys. For more optimistic assumptions regarding foregrounds and noise, and assuming the same level of delensing, this forecast constraint improves to σ<sub>r</sub> = 7 × 10<sup>-4</sup>. These forecasts represent a major improvement in SO's constraining power, being a factor of around 2.5 times better than what could be achieved with the originally planned campaign, which assumed the existing three SATs would conduct a five-year survey.</div>
+</div>
+
+<div class="publication">
+  <div class="publication-title">A GPU-Accelerated JAX Framework for Robust Parametric Component Separation and Clustering Optimization for CMB Polarization Satellites</div>
+  <div class="publication-authors"><strong>Kabalan, W.</strong>, Rizzieri, A., Sohn, W., Basyrov, A., Boucaud, A., Beringue, B., Chanial, P., Tsang King Sang, E., and Errard, J.</div>
+  <div class="publication-venue">Submitted to RASTI, 2026</div>
+  <div class="publication-links">
+    <a class="btn btn-outline-primary btn-sm" href="https://arxiv.org/abs/2604.08463">arXiv</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026arXiv260408463K">ADS</a>
+    
+    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#abstract-7">Abs</button>
+    <a class="btn btn-outline-primary btn-sm" href="https://github.com/CMBSciPol/furax-cs">Code</a>
+  </div>
+  <div class="collapse publication-abstract" id="abstract-7">We present a novel, JAX-powered implementation of a parametric component-separation method for CMB polarization data, explicitly designed to handle spatially varying foreground Spectral Energy Distributions (SEDs). The approach models this variation across the sky by grouping sets of pixels that share common foreground spectral parameters, scanning over thousands of such configurations to evaluate the trade-off between model complexity and residual systematic contamination. Built within the FURAX framework -- a JAX-powered environment for CMB data analysis -- our pipeline extends the fgbuster parametric formalism. It enables fully vectorized, GPU-accelerated evaluation of the spectral likelihood, map reconstruction, and diagnostic metrics across tens of thousands of pixel subset configurations, noise realizations, and sky regions. Our implementation achieves up to $\sim 100\times$ speed-up over the scipy TNC optimizer used in fgbuster when running on GPUs, as well as giving more robust results. When applied to LiteBIRD-like simulations with spatially varying foreground SEDs, our optimized K-means configuration reduces the 68% upper limit on the tensor-to-scalar ratio $r$ by $\approx 30\%$ relative to a fixed, previously derived multi-resolution configuration, while maintaining competitive statistical uncertainties.</div>
+</div>
+
+<div class="publication">
+  <div class="publication-title">Furax: A Modular JAX Framework for Linear Operators in Astrophysical and Cosmological Data Analysis</div>
+  <div class="publication-authors">Chanial, P., Biquard, S., <strong>Kabalan, W.</strong>, Sohn, W., Basyrov, A., Beringue, B., Boucaud, A., Landais, A., Morshed, M., Stompor, R., Tsang King Sang, E., Villarrubia-Aguilar, A., and Errard, J.</div>
+  <div class="publication-venue">arXiv e-prints, 2026</div>
+  <div class="publication-links">
+    <a class="btn btn-outline-primary btn-sm" href="https://arxiv.org/abs/2603.19600">arXiv</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026arXiv260319600C">ADS</a>
+    
+    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#abstract-8">Abs</button>
+    
+  </div>
+  <div class="collapse publication-abstract" id="abstract-8">The Framework for Unified and Robust data Analysis with JAX (Furax) is an open-source Python framework for modeling data acquisition systems and solving inverse problems in astrophysics and cosmology. Built on JAX, Furax provides composable building blocks in the form of general-purpose and domain-specific linear operators, along with preconditioners and solvers for their numerical inversion. Domain-specific tools are provided for astrophysical and cosmic microwave background (CMB) data analysis$-$including map-making, instrument modeling, and astrophysical component separation$-$with a modular architecture designed to extend to other fields.</div>
+</div>
+
+<div class="publication">
+  <div class="publication-title">Opportunities in AI/ML for the Rubin LSST Dark Energy Science Collaboration</div>
+  <div class="publication-authors">LSST Dark Energy Science Collaboration, Aubourg, E., Avestruz, C., Becker, M. R., Biswas, B., Biswas, R., Bolliet, B., Bolton, A. S., Bom, C. R., Bonnet-Guerrini, R., Boucaud, A., Campagne, J., Chang, C., Ćiprijanović, A., Cohen-Tanugi, J., Coughlin, M. W., Crenshaw, J. F., Cuevas-Tello, J. C., de Vicente, J., Digel, S. W., Dillmann, S., de León Dominguez Romero, M. J., Drlica-Wagner, A., Erickson, S., Gagliano, A. T., Georgiou, C., Ghosh, A., Grayling, M., Grishin, K. A., Heavens, A., House, L. R., Ishak, M., <strong>Kabalan, W.</strong>, Kannawadi, A., Lanusse, F., Leonard, C. D., Léget, P., Lochner, M., Mao, Y., Melchior, P., Merz, G., Millon, M., Möller, A., Narayan, G., Omori, Y., Peiris, H., Perreault-Levasseur, L., Plazas Malagón, A. A., Ramachandra, N., Remy, B., Roucelle, C., Ruiz-Zapatero, J., Schuldt, S., Sevilla-Noarbe, I., Shah, V. G., Starkenburg, T., Thorp, S., Toribio San Cipriano, L., Tröster, T., Trotta, R., Venkatraman, P., Wasserman, A., White, T., Zeghal, J., Zhang, T., and Zhang, Y.</div>
+  <div class="publication-venue">arXiv e-prints, 2026</div>
+  <div class="publication-links">
+    <a class="btn btn-outline-primary btn-sm" href="https://arxiv.org/abs/2601.14235">arXiv</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026arXiv260114235L">ADS</a>
+    
+    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#abstract-9">Abs</button>
+    
+  </div>
+  <div class="collapse publication-abstract" id="abstract-9">The Vera C. Rubin Observatory's Legacy Survey of Space and Time (LSST) will produce unprecedented volumes of heterogeneous astronomical data (images, catalogs, and alerts) that challenge traditional analysis pipelines. The LSST Dark Energy Science Collaboration (DESC) aims to derive robust constraints on dark energy and dark matter from these data, requiring methods that are statistically powerful, scalable, and operationally reliable. Artificial intelligence and machine learning (AI/ML) are already embedded across DESC science workflows, from photometric redshifts and transient classification to weak lensing inference and cosmological simulations. Yet their utility for precision cosmology hinges on trustworthy uncertainty quantification, robustness to covariate shift and model misspecification, and reproducible integration within scientific pipelines. This white paper surveys the current landscape of AI/ML across DESC's primary cosmological probes and cross-cutting analyses, revealing that the same core methodologies and fundamental challenges recur across disparate science cases. Since progress on these cross-cutting challenges would benefit multiple probes simultaneously, we identify key methodological research priorities, including Bayesian inference at scale, physics-informed methods, validation frameworks, and active learning for discovery. With an eye on emerging techniques, we also explore the potential of the latest foundation model methodologies and LLM-driven agentic AI systems to reshape DESC workflows, provided their deployment is coupled with rigorous evaluation and governance. Finally, we discuss critical software, computing, data infrastructure, and human capital requirements for the successful deployment of these new methodologies, and consider associated risks and opportunities for broader coordination with external actors.</div>
+</div>
+
+<h2 class="publication-group anchored">2025</h2>
+
+<div class="publication">
+  <div class="publication-title">ASKabalan/infrared-cloud-detection: v0.1.0</div>
+  <div class="publication-authors">Sommer, K., romain-brunet, and KABALAN, W.</div>
+  <div class="publication-venue">Zenodo, 2025</div>
+  <div class="publication-links">
+    
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2025zndo..15316607S">ADS</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://doi.org/10.5281/zenodo.15316607">DOI</a>
+    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#abstract-10">Abs</button>
+    
+  </div>
+  <div class="collapse publication-abstract" id="abstract-10">Full Changelog: https://github.com/ASKabalan/infrared-cloud-detection/commits/v0.1.0</div>
+</div>
+
+<div class="publication">
+  <div class="publication-title">Infrared Radiometric Image Classification And Segmentation Of Cloud Structures Using A Deep-Learning Framework From Ground-Based Infrared Thermal Camera Observations</div>
+  <div class="publication-authors">Sommer, K., <strong>Kabalan, W.</strong>, and Brunet, R.</div>
+  <div class="publication-venue">Atmospheric Measurement Techniques, 2025</div>
+  <div class="publication-links">
+    
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2025AMT....18.2083S">ADS</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://doi.org/10.5194/amt-18-2083-2025">DOI</a>
+    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#abstract-11">Abs</button>
+    
+  </div>
+  <div class="collapse publication-abstract" id="abstract-11">Infrared thermal cameras offer reliable means of assessing atmospheric conditions by measuring the downward radiance from the sky, facilitating their usage in cloud monitoring endeavors. The precise identification and detection of clouds in images pose great challenges stemming from the indistinct boundaries inherent to cloud formations. Various methodologies for segmentation have been previously suggested. Most of them rely on color as the distinguishing criterion for cloud identification in the visible spectral domain and thus lack the ability to detect cloud structures in gray-scaled images with satisfying accuracy. In this work, we propose a new complete deep-learning framework to perform image classification and segmentation with convolutional neural networks. We demonstrate the effectiveness of this technique by conducting a series of tests and validations based on self-captured infrared sky images. Our findings reveal that the models can effectively differentiate between image types and accurately capture detailed cloud structure information at the pixel level, even when trained with a single binary ground-truth mask per input sample. The classifier model achieves an excellent accuracy of 99 % in image type distinction, while the segmentation model attains a mean pixel accuracy of 95 % in our dataset. We emphasize that our framework exhibits strong viability and can be used for infrared thermal ground-based cloud monitoring operations over extended durations. We expect to take advantage of this framework for astronomical applications by providing cloud cover selection criteria for ground-based photometric observations within the StarDICE experiment.</div>
+</div>
+
+<h2 class="publication-group anchored">2024</h2>
+
+<div class="publication">
+  <div class="publication-title">Bayesian Deconvolution of Astronomical Images with Diffusion Models: Quantifying Prior-Driven Features in Reconstructions</div>
+  <div class="publication-authors">Spagnoletti, A., Boucaud, A., Huertas-Company, M., <strong>Kabalan, W.</strong>, and Biswas, B.</div>
+  <div class="publication-venue">arXiv e-prints, 2024</div>
+  <div class="publication-links">
+    <a class="btn btn-outline-primary btn-sm" href="https://arxiv.org/abs/2411.19158">arXiv</a>
+    <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2024arXiv241119158S">ADS</a>
+    
+    <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#abstract-12">Abs</button>
+    
+  </div>
+  <div class="collapse publication-abstract" id="abstract-12">Deconvolution of astronomical images is a key aspect of recovering the intrinsic properties of celestial objects, especially when considering ground-based observations. This paper explores the use of diffusion models (DMs) and the Diffusion Posterior Sampling (DPS) algorithm to solve this inverse problem task. We apply score-based DMs trained on high-resolution cosmological simulations, through a Bayesian setting to compute a posterior distribution given the observations available. By considering the redshift and the pixel scale as parameters of our inverse problem, the tool can be easily adapted to any dataset. We test our model on Hyper Supreme Camera (HSC) data and show that we reach resolutions comparable to those obtained by Hubble Space Telescope (HST) images. Most importantly, we quantify the uncertainty of reconstructions and propose a metric to identify prior-driven features in the reconstructed images, which is key in view of applying these methods for scientific purposes.</div>
+</div>
+
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
 
 
-</section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

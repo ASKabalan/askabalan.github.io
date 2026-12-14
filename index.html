@@ -36,6 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -45,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-54e336701007797405051929a858b720.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-44f7b187718e43abfea0560aa82c1a71.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -73,7 +75,59 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-selected-publications .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-authors','listing-venue','listing-code','listing-selected','listing-image','listing-group','listing-year','listing-pubdate','listing-abstract','listing-arxiv','listing-ads','listing-doi',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-title","listing-authors","listing-venue","listing-code","listing-selected","listing-image","listing-group","listing-year","listing-pubdate","listing-abstract","listing-arxiv","listing-ads","listing-doi"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-selected-publications'] = new List('listing-selected-publications', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/index.css">
@@ -180,6 +234,68 @@ ul.task-list li input[type="checkbox"] {
 <section id="prior-to-academia" class="level2">
 <h2 data-anchor-id="prior-to-academia">Prior to academia</h2>
 <p>Before starting the PhD I spent five years in industry. I was a <strong>Software Infrastructure Engineer</strong> at <strong>Dassault Systèmes</strong>, where I worked inside the multi-million-line <strong>CATIA</strong> C++/Linux codebase, and earlier a <strong>Data Acquisition Engineer</strong> at <strong>Renault</strong>. Those years shaped how I write research code today.</p>
+</section>
+<section id="selected-publications" class="level2">
+<h2 data-anchor-id="selected-publications">Selected publications</h2>
+<div id="listing-selected-publications" class="quarto-listing quarto-listing-container-custom">
+<div class="selected-publications">
+<div class="selected-publication">
+  <img src="assets/papers/s2fft_samplings.png" alt="Pair matching parallel spherical harmonic transforms: differentiable multi-GPU transforms on ragged samplings of the sphere">
+  <div class="publication">
+    <div class="publication-title">Pair matching parallel spherical harmonic transforms: differentiable multi-GPU transforms on ragged samplings of the sphere</div>
+    <div class="publication-authors"><strong>Kabalan, W.</strong>, McEwen, J., Graham, M., Mulder, K., and Scroggs, M. W.</div>
+    <div class="publication-venue">In preparation for JCP</div>
+    <div class="publication-links">
+      <a class="btn btn-outline-primary btn-sm" href="https://github.com/astro-informatics/s2fft">Code</a>
+    </div>
+  </div>
+</div>
+<div class="selected-publication">
+  <img src="assets/papers/fli_pipeline.png" alt="Differentiable forward modelling for field-level inference in Stage IV weak lensing surveys">
+  <div class="publication">
+    <div class="publication-title">Differentiable forward modelling for field-level inference in Stage IV weak lensing surveys</div>
+    <div class="publication-authors"><strong>Kabalan, W.</strong>, Lanusse, F., Boucaud, A., and Porqueres, N.</div>
+    <div class="publication-venue">Submitted to JCAP, 2026</div>
+    <div class="publication-links">
+      <a class="btn btn-outline-primary btn-sm" href="https://arxiv.org/abs/2612.00177">arXiv</a>
+      <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026arXiv261200177K">ADS</a>
+      <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#selected-abstract-1">Abs</button>
+      <a class="btn btn-outline-primary btn-sm" href="https://github.com/DifferentiableUniverseInitiative/jax-fli">Code</a>
+    </div>
+    <div class="collapse publication-abstract" id="selected-abstract-1">Field-level inference extracts the full information content of the cosmological fields, including the non-Gaussian features that the two-point function cannot capture. To fully exploit the non-Gaussian information in cosmic shear analysis, we need a forward model that resolves non-linear scales over a full survey volume. Such differentiable forward models exist, but they simulate only small volumes and produce flat-sky projections. In this work, we present a differentiable hierarchical forward model for Stage IV cosmic shear, built on JaxPM and jaxDecomp, which we extend to a distributed gravity solver with a spherical lightcone and a lensing model through jax-healpy. A full lightcone simulation on a $4096^3$ mesh runs in under 80 s on 512 GPUs. We compare our forward model against the CosmoGridV1 simulations used in the DES Y3 simulation-based analysis. Our forward model reproduces the convergence power spectra of the second and third DES Y3 source bins within 8% up to $\ell \approx 225$ and 300. We also demonstrate this forward model on the reconstruction of initial conditions over a $1200^3$ initial density mesh, with DES Y3-like convergence maps as the observable. Through this work, we provide a forward model that can be used for inference from real Stage IV survey data, with the performance and scalability that these surveys require. The model is differentiable end-to-end and compatible with gradient-based samplers such as NUTS and MCLMC. The code is publicly available at https://github.com/DifferentiableUniverseInitiative/jax-fli.</div>
+  </div>
+</div>
+<div class="selected-publication">
+  <img src="assets/papers/jaxdecomp_fft.svg" alt="jaxDecomp: JAX Library for 3D Domain Decomposition and Parallel FFTs">
+  <div class="publication">
+    <div class="publication-title">jaxDecomp: JAX Library for 3D Domain Decomposition and Parallel FFTs</div>
+    <div class="publication-authors"><strong>Kabalan, W.</strong>, Lanusse, F., Boucaud, A., and Aubourg, E.</div>
+    <div class="publication-venue">The Journal of Open Source Software, 2026</div>
+    <div class="publication-links">
+      <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026JOSS...11.8852K">ADS</a>
+      <a class="btn btn-outline-primary btn-sm" href="https://doi.org/10.21105/joss.08852">DOI</a>
+      <a class="btn btn-outline-primary btn-sm" href="https://github.com/DifferentiableUniverseInitiative/jaxDecomp">Code</a>
+    </div>
+  </div>
+</div>
+<div class="selected-publication">
+  <img src="assets/papers/furax_cs_r_likelihood.png" alt="A GPU-Accelerated JAX Framework for Robust Parametric Component Separation and Clustering Optimization for CMB Polarization Satellites">
+  <div class="publication">
+    <div class="publication-title">A GPU-Accelerated JAX Framework for Robust Parametric Component Separation and Clustering Optimization for CMB Polarization Satellites</div>
+    <div class="publication-authors"><strong>Kabalan, W.</strong>, Rizzieri, A., Sohn, W., Basyrov, A., Boucaud, A., Beringue, B., Chanial, P., Tsang King Sang, E., and Errard, J.</div>
+    <div class="publication-venue">Submitted to RASTI, 2026</div>
+    <div class="publication-links">
+      <a class="btn btn-outline-primary btn-sm" href="https://arxiv.org/abs/2604.08463">arXiv</a>
+      <a class="btn btn-outline-primary btn-sm" href="https://scixplorer.org/abs/2026arXiv260408463K">ADS</a>
+      <button class="btn btn-outline-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#selected-abstract-3">Abs</button>
+      <a class="btn btn-outline-primary btn-sm" href="https://github.com/CMBSciPol/furax-cs">Code</a>
+    </div>
+    <div class="collapse publication-abstract" id="selected-abstract-3">We present a novel, JAX-powered implementation of a parametric component-separation method for CMB polarization data, explicitly designed to handle spatially varying foreground Spectral Energy Distributions (SEDs). The approach models this variation across the sky by grouping sets of pixels that share common foreground spectral parameters, scanning over thousands of such configurations to evaluate the trade-off between model complexity and residual systematic contamination. Built within the FURAX framework -- a JAX-powered environment for CMB data analysis -- our pipeline extends the fgbuster parametric formalism. It enables fully vectorized, GPU-accelerated evaluation of the spectral likelihood, map reconstruction, and diagnostic metrics across tens of thousands of pixel subset configurations, noise realizations, and sky regions. Our implementation achieves up to $\sim 100\times$ speed-up over the scipy TNC optimizer used in fgbuster when running on GPUs, as well as giving more robust results. When applied to LiteBIRD-like simulations with spatially varying foreground SEDs, our optimized K-means configuration reduces the 68% upper limit on the tensor-to-scalar ratio $r$ by $\approx 30\%$ relative to a fixed, previously derived multi-resolution configuration, while maintaining competitive statistical uncertainties.</div>
+  </div>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
 </section>
 </div>
 
