@@ -42,7 +42,7 @@ overrides:
     status: Submitted to RASTI
     code: https://github.com/CMBSciPol/furax-cs
     selected: true
-    image: assets/papers/furax_cs_r_likelihood.png
+    image: assets/papers/furax_cs_pipeline.svg
   "10.21105/joss.08852":
     code: https://github.com/DifferentiableUniverseInitiative/jaxDecomp
     selected: true
