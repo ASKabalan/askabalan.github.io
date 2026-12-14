@@ -46,6 +46,6 @@ overrides:
   "10.21105/joss.08852":
     code: https://github.com/DifferentiableUniverseInitiative/jaxDecomp
     selected: true
-    image: assets/papers/jaxdecomp_fft.svg
+    image: assets/papers/jaxdecomp_decomp2d.gif
   "10.5194/egusphere-2024-101":
     code: https://github.com/ASKabalan/infrared-cloud-detection

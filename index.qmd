@@ -3,6 +3,7 @@ title: "Wassim Kabalan"
 image: assets/avatar.jpg
 about:
   template: trestles
+  id: about-block
   links:
     - text: LinkedIn
       icon: linkedin
@@ -18,7 +19,7 @@ about:
       url: "https://arxiv.org/search/?query=wassim+kabalan&searchtype=all&source=header"
 comments: false
 listing:
-  id: selected-publications
+  id: selected-publications-listing
   contents: papers/publications.yml
   include:
     selected: true
@@ -29,11 +30,13 @@ format:
     css: assets/index.css
 ---
 
-::: {.column-page}
+:::: {.column-page}
+
+::: {#about-block}
 
 ## Bio
 
-I am a **Research Associate** at **The Alan Turing Institute** in London, in the **AI for Physics** team of the Fundamental Research mission, where I work with **[Jason McEwen](http://www.jasonmcewen.org/)**. I completed my PhD in computational cosmology in October 2026 at the AstroParticule et Cosmologie laboratory (APC, **CNRS/IN2P3**) and Université Paris Cité, advised by **Eric Aubourg**, **[Alexandre Boucaud](https://aboucaud.github.io/)**, **Josquin Errard**, and **[François Lanusse](https://flanusse.net/)**. My thesis, ***"Differentiable Field-Level Cosmology: CMB, Weak Lensing, and GPU-Accelerated Inference"***, develops the differentiable simulation and inference methods needed to extract cosmological information from the next generation of CMB and large-scale-structure surveys.
+I am a **Research Associate** at **[The Alan Turing Institute](https://www.turing.ac.uk/)** in London, in the **AI for Physics** team of the Fundamental Research mission, where I work with **[Jason McEwen](http://www.jasonmcewen.org/)**. I completed my PhD in computational cosmology in October 2026 at the [AstroParticule et Cosmologie laboratory](https://apc.u-paris.fr/) (APC, **CNRS/IN2P3**) and Université Paris Cité, advised by **Eric Aubourg**, **[Alexandre Boucaud](https://aboucaud.github.io/)**, **Josquin Errard**, and **[François Lanusse](https://flanusse.net/)**. My thesis, ***"Differentiable Field-Level Cosmology: CMB, Weak Lensing, and GPU-Accelerated Inference"***, develops the differentiable simulation and inference methods needed to extract cosmological information from the next generation of CMB and large-scale-structure surveys.
 
 ## Interests
 
@@ -51,9 +54,13 @@ As a member of the **Simons Observatory**, I also worked on **CMB component sepa
 
 Before starting the PhD I spent five years in industry. I was a **Software Infrastructure Engineer** at **Dassault Systèmes**, where I worked inside the multi-million-line **CATIA** C++/Linux codebase, and earlier a **Data Acquisition Engineer** at **Renault**. Those years shaped how I write research code today.
 
+:::
+
+---
+
 ## Selected publications
 
-::: {#selected-publications}
+::: {#selected-publications-listing}
 :::
 
-:::
+::::

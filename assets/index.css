@@ -5,7 +5,7 @@
   font-size: 112.5%;
 } */
 
-/* Center the About block vertically on the home page */
+/* Keep the picture at the top of the About block on the home page */
 /* Works with Quarto's about templates (e.g., trestles, jolla) */
 
 /* Ensure the about section consumes viewport height minus navbar/footer */
@@ -13,7 +13,13 @@
 .quarto-about,
 .about {
   min-height: calc(100vh - var(--navbar-height, 56px) - var(--pagefooter-height, 0px));
-  align-items: center; /* vertical centering for grid/flex layouts */
+  align-items: flex-start; /* picture and text both start at the top */
+}
+
+/* The --- above Selected publications is its separator, so its heading has no underline */
+#selected-publications h2,
+h2#selected-publications {
+  border-bottom: none;
 }
 
 
